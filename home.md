@@ -1,0 +1,5 @@
+This project came about because I got a Philips CDR-760 for recording vinyl to digital with a high-quality DAC (well, much higher than the built-in one on my motherboard). While doing some research, I came across the whole audio cd debacle. Incase you didn't know, when CD recorders first came out, the music industry had a hissy fit because now people could make perfect bit-for-bit copies of music. So they made the audio equipment manufacturers treat everyone who used a consumer CD recorder as a pirate, making the recorders only work with audio CDs, which they charged a royalty on under the presumption that every single disc was going to be used for illegally copying music.
+
+The only difference between an audio CD and a regular data CD is a single bit in the ATIP section of the disc. An audio CD has a 1, a regular data CD has a 0. So if you can flip that bit, you can fool the CD recorder into thinking all discs are audio discs.
+
+The following will describe the process I went through to figure out how to hack the Philips CDR 760 into accepting 
