@@ -1,7 +1,7 @@
 
 **Warning**
 
-I am **NOT** an electronics engineer. I have no training whatsoever in electronics, I am a hobbyist, and a begginer one at that. If you decide to follow these instructions and mod you CD recorder, you are doing so at your own risk. :upside\_down: 
+I am **NOT** an electronics engineer. I have no training whatsoever in electronics, I am a hobbyist, and a beginner one at that. If you decide to follow these instructions and mod you CD recorder, you are doing so at your own risk. :upside\_down: 
 
 You will need:
 * An Arduino (Stick to an Uno or a Nano. I'd use a Nano as its smaller)
