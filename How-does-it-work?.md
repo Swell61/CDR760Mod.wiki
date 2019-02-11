@@ -3,27 +3,29 @@ So... How does the mod work?
 First, a quick introduction as to how CD recorders know whether they are reading an 'audio' disc or not.
 CDs have a header that contains information about the CD, held in ATIP frames that are made up of 3 bytes. This information includes things like CD type (Writeable/Re-Writeable), length, the location of tracks, laser power for writing to the disc, etc. One of the pieces of information held in the ATIP frames is called the 'Disc Application Code', which tells CD recorders whether the disc that it is reading is an 'audio' CD-R/RW or not. This ATIP frame is the first 'Special Information' frame, which can be identified by putting the first bit of each of the three bytes together to make `101`.
 
-![ATIP Special Infomration 1 frame](img/ATIP_SI1.PNG)
+![ATIP Special Infomration 1 frame](uploads/b4625d8d03ef5877e10a1e0f4299613c/ATIP_SI1.PNG)
 
 The Disc Application Code takes up the remaining 7 bits of the 2nd byte, and is the only thing that differentiates a regular CD to an 'audio' one. The first of the 7 bytes represents whether the disc is for 'unrestricted use' (an audio disc), or 'restricted use' (a non-audio disc). If it is 1, the disc is unrestricted, if it is a 0, the disc is restricted. 
 
-![Audio CD-RW](img/CD-RW_Audio.PNG) ![Non-audio CD-RW](img/CD-RW_non_audio.PNG)
+![Audio CD-RW](uploads/5d54413b5f741d3821b570d5684d800b/CD-RW_Audio.PNG)*Audio CD - Second byte is `0b01000000`* 
+
+![Non-audio CD-RW](uploads/28e941102328ba3c942715e650c2aaab/CD-RW_non_audio.PNG)*Non-audio CD - Second byte is `0b00000000`*
 
 The remaining 6 bits are reserved and I have not found any information as to whether they are used at all or not. I did test this mod by outputting `0b01100000` and the CD recorder didn't appear to do anything other than recognise the disc as an audio disc. I will include the specification document (ECMA-395) in the repository, where you can find more information about ATIP frames.
 
-So then, what can we do to make the CD recorder accept a regular data disc as an audio one? Well, since a regular CD has a Disc Application Code of all 0's, we need to inject a signal into the data line to make it appear to the CD recorder that the code is actually `0b01000000`. First, we need to be able to recognise when the correct ATIP frame is being transmitted ('Special Information 1'). I said earlier that this frame can be recognised by the first bit of each of the three bytes. Well the data is coming from the ATIP registers in a chip called the TDA1371 (pins 24 and 26 on chip 7245 in the service manual). The data lines come from that chip and go to a chip called 'CD65W' (pins 37 and 54 on chip 7170 in the service manual). The data is actually transmitted in blocks of 4 bytes, instead of 3. I'm not sure why this is, there is no datasheet for the TDA1731 available online, but it allows us to detect which frame is about to be transmitted because the first byte is an indicator as to which is coming next. In all my tests, the ATIP frame SI1 (Special Information 1) is always prepended by the byte 0x0A (and it counts up in 2s for each SI and AI frame following). 
+So then, what can we do to make the CD recorder accept a regular data disc as an audio one? Well, since a regular CD has a Disc Application Code of all 0's, we need to inject a signal into the data line to make it appear to the CD recorder that the code is actually `0b01000000`. First, we need to be able to recognise when the correct ATIP frame is being transmitted ('Special Information 1'). I said earlier that this frame can be recognised by the first bit of each of the three bytes. Well, the data goes between two chips, one called the TDA1371 (pins 24 and 26 on chip 7245 in the service manual), the other called 'CD65W' (pins 37 and 54 on chip 7170 in the service manual) and the data is actually transmitted in blocks of 4 bytes, instead of 3. I'm not sure why this is, there is no datasheet for the TDA1731 available online, but it allows us to detect which frame is about to be transmitted because the first byte is an indicator as to which is coming next. In all my tests, the ATIP frame SI1 (Special Information 1) is always prepended by the byte 0x0A (and it counts up in 2s for each SI and AI frame following). 
 
-![Prepended with 0x0A](img/prepend_0A.PNG)
+![Prepended with 0x0A](uploads/c9201a2d6149f4f01cd75387fc7ffe1d/prepend_0A.PNG)*Data transmitted in 4 byte chunks, not 3*
 
 The data is being transmitted serially and appears to be a one-way SPI bus (ie clock and MOSI). That's perfect because my weapon of choice for this project was the Arduino Nano, which has an SPI. A problem I ran into is that the standard Arduino library doesn't support slave mode, but the code for doing it manually is self-explanatory and should be easy to follow. At first, I tried using the Arduino's SPI interface to output the byte `0x40 (0b01000000)`. 
 
 This almost worked, however, I ran into two issues. 1 - Some weird 'noise' on the output. The Arduino output should be completed silent, apart from the byte of data when required. As you can see in this image, there is a random spike for each transmission of data.
 
-![Many random spikes](img/many_random_spikes.PNG)
+![Many random spikes](uploads/24446af1b67526a44dab2ac91973538b/many_random_spikes.PNG)
 
-and 2 - the Arduino didn't always process the data in enough time to set the SPDR to either `0x0` or `0x40`, so it would output the byte that it received last. (**Note:** In the following image, the MOSI and MISO lines are incorrect. MOSI (from the CD-Recorder) is on the top. MISO (from the Arduino) if is on the bottom.)
+2 - the Arduino didn't always process the data in enough time to set the SPDR to either `0x0` or `0x40`, so it would output the byte that it received last. (**Note:** In the following image, the MOSI and MISO lines are incorrect. MOSI (from the CD-Recorder) is on the top. MISO (from the Arduino) if is on the bottom.)
 
-![Arduino not processing fast enough](img/too_slow.PNG)
+![Arduino not processing fast enough](uploads/fd0ebb6a57e694bff42c0f4a6ed74292/too_slow.PNG)
 
 I'm sure there are a number of things I could have done to remedy these issues, however, I decided to try the method I have stuck with. That is, using a digital pin to output a pulse at the exact moment the '1' is required in the second byte. 
 
