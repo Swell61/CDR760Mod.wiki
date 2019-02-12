@@ -32,9 +32,8 @@ You will need:
 
 7. Click Upload (the arrow pointing to the right next to the check mark at the top). The code will then be compiled and loaded onto your Arduino. (If you have a Nano and this fails, try going to Tools > Processor and changing it to ATmega328P (old bootloader) and trying again).
 
-8. The next steps vary on how you want to do it. I make a little project board up with some headers so I can plug and unplug the Arduino and remove it without de-soldering anything. You can just solder the components/wires directly to the Arduino if you want.
-**Note:** When testing when using the SPI MISO pin from the Arduino, I found that without the diode, when I connected MISO to the data line, the signal disappeared. I presume it went to ground through the MOSI pin. Adding a diode fixed this. I don't know whether that is still required when using the digital pin, I presume pin
-**Also note:** The resistor is there to limit the maximum current that the Arduino can draw to 50mA. The Arduino probably only uses a bit over half of that, so the resistor is not required. However, you can still include it. I have no idea how much current the +5v rail in the CD recorder can supply
+8. The next steps vary on how you want to do it. I make a little project board up with some headers so I can plug and unplug the Arduino and remove it without de-soldering anything. You can just solder the components/wires directly to the Arduino if you want.  
+**Note:** The resistor is there to limit the maximum current that the Arduino can draw to 50mA. The Arduino probably only uses a bit over half of that, so the resistor is not required. However, you can still include it. I have no idea how much current the +5v rail in the CD recorder can supply
 
 * Arduino MOSI - White wire
 * Arduino SCK - Green wire
@@ -49,5 +48,5 @@ Here you can see my project board. I used the ICSP header instead of D11 (MISO),
 
 9. Put it all back together! Make sure you secure the Arduino down so it can't flap about inside the CD recorder. Isolate the Arduino from any metal parts (eg if you're sticking it down to the chassis as I did)
 
-Here it is installed in the CD recorder (note the highly professional combination of electrical and sellotape to secure the project board :laughing:. I used cardboard and more electrical tape to isolate the bottom of the project board from the metal chassis). You might want to keep it further away from the power supply to prevent interfearance/noise, however, I have had no issue with my installation and I think it looks neat and tidy.
+Here it is installed in the CD recorder (note the highly professional combination of electrical and sellotape to secure the project board :slight\_smile:. I used cardboard and more electrical tape to isolate the bottom of the project board from the metal chassis). You might want to keep it further away from the power supply to prevent interfearance/noise, however, I have had no issue with my installation and I think it looks neat and tidy.
 ![_D8H2107-min](uploads/873c08297621368d34cb330c321fc485/_D8H2107-min.JPG) ![_D8H2111-min](uploads/a4e2b34e780db65f3e0c26df0968d06a/_D8H2111-min.JPG)
