@@ -36,3 +36,5 @@ I'm sure there are a number of things I could have done to remedy these issues, 
 Once the Arduino receives the byte `0x0A` from the SPI, it starts a timer for the exact moment the digital pin needs to be turned on. Once the timer is up, the pin is turned on. Then a set amount of time later, the pin is turned off to stop it 'overwriting' more than the required bit.
 
 So, to sum up, the Arduino listens to the data going between the two chips, and when it detects that the Disc Application Code is being sent, it 'overwrites' the correct parts of the message to make it read to the recipient chip like there is always an 'audio' disc inserted.
+
+In the repository I have included outputs from the logic analyser. You can download and view them using the Sigrok PulseView software.
