@@ -1,7 +1,7 @@
 
 **Warning**
 
-I am **NOT** an electronics engineer. I have no training whatsoever in electronics, I am a hobbyist, and a beginner one at that. If you decide to follow these instructions and mod you CD recorder, you are doing so at your own risk. :upside\_down: 
+I am **NOT** an electronics engineer. I have no training whatsoever in electronics, I am a hobbyist, and a beginner one at that. If you decide to follow these instructions and mod your CD recorder, you are doing so at your own risk. :upside\_down: 
 
 You will need:
 * An Arduino (Stick to an Uno or a Nano. I'd use a Nano as its smaller)
@@ -9,31 +9,31 @@ You will need:
 * Soldering iron (plus solder)
 * Some tape (to secure the Arduino)
 * A diode
-* A resistor (100 ohm.) Optional
+* A resistor (100 ohms.) Optional
 
 1. Take the top off the CD recorder and remove the CD transport with the main board underneath.
 
-2. Solder your 4 wires to the points shown in the image below (red - +5V, black - ground, green - data clock, white - data). I have included a shot of the entire board in the repository, you can download it and zoom in (you can also click [here](uploads/60afe11137137cb15304815686a0a4ed/solder_points.jpg)). 
+2. Solder your 4 wires to the points shown in the image below (red - +5V, black - ground, green - data clock, white - data). I have included a shot of the entire board in the repository. You can download it and zoom in (you can also click [here](uploads/60afe11137137cb15304815686a0a4ed/solder_points.jpg)). 
 
 **Note:** If you are using an old cable as I did, make sure you don't leave any shielding poking out of the end of the cable (I snipped it off and covered the end in electrical tape).  
 
-**Also note:** Be *very* careful when soldering to these pads. Because I had to desolder the leads I used for testing and then solder my final wires on, I applied more heat to the pads than you should. If you apply too much heat, you will lift the pads. This is bad, not something you want to do as a beginner (and if you're not a beginner, I suspect you know how to avoid it :wink: ). Be as quick as you can when soldering the data and data clock wires to minimise heat build-up.
+**Also note:** Be *very* careful when soldering to these pads. If you apply too much heat, you will lift the pads. This is bad, not something you want to do as a beginner (and if you're not a beginner, I suspect you know how to avoid it :wink: ). Be as quick as you can when soldering the data and data clock wires to minimise heat build-up.
 
-**Also also note:** You should add strain relief to the cable to minimal weight is on the solder joints. I zip-tied my cable to a hole in the side of the transport housing.
+**Also also note:** You should add strain relief to the cable to minimise force on the solder joints. I zip-tied my cable to a hole in the side of the transport housing.
 ![solder_points_zoom](uploads/d812906c41a4a4ae362fe1749ff94736/solder_points_zoom.jpg)
 
 3. Download the Arduino IDE from [their website](https://www.arduino.cc/en/main/software) and install.
 
-4. Download [CDR_760_mod.ino](https://gitlab.bingbong.epac.to/Samwell61/cdr760mod/blob/master/CDR_760_mod/CDR_760_mod.ino). (Click the little cloud button at top right)
+4. Download [CDR_760_mod.ino](https://gitlab.bingbong.epac.to/Samwell61/cdr760mod/blob/master/CDR_760_mod/CDR_760_mod.ino). (Click the little cloud button at top right of the code page)
 
-5. Open it (it will tell you it needs to be in a folder called CDR_760_mod_clean which is fine)
+5. Open it (it will tell you it needs to be in a folder called CDR_760_mod which is fine)
 
-6. Plug your Arduino in, go to Tools > Port and make sure you select the COM port that your Arduino is plugged into (if you're not sure, make note of the COM ports that appear, unplug the Arduino, open the menu again and your Arduino should be the one that disappeared. Plug the Arduino back in and select that port). Also, go to Tools > Board and makes sure that the board is set to the Arduino you are using (probably either Uno or Nano).
+6. Plug your Arduino in, go to Tools > Port and make sure you select the COM port that your Arduino is plugged into. (If you're not sure, make note of the COM ports that appear, unplug the Arduino, open the menu again and your Arduino should be the one that disappeared. Plug the Arduino back in and select that port). Also, go to Tools > Board and makes sure that the board is set to the Arduino you are using (probably either Uno or Nano).
 
 7. Click Upload (the arrow pointing to the right next to the check mark at the top). The code will then be compiled and loaded onto your Arduino. (If you have a Nano and this fails, try going to Tools > Processor and changing it to ATmega328P (old bootloader) and trying again).
 
-8. The next steps vary on how you want to do it. I make a little project board up with some headers so I can plug and unplug the Arduino and remove it without de-soldering anything. You can just solder the components/wires directly to the Arduino if you want.  
-**Note:** The resistor is there to limit the maximum current that the Arduino can draw to 50mA. The Arduino probably only uses a bit over half of that, so the resistor is not required. However, you can still include it. I have no idea how much current the +5v rail in the CD recorder can supply
+8. The next steps vary on how you want to do it. I made a little project board up with some headers so I can remove the Arduino without de-soldering anything. You can just solder the components/wires directly to the Arduino.  
+**Note:** The resistor is there to limit the maximum current that the Arduino can draw to 50mA. The Arduino probably only uses a bit over half of that, so the resistor is not required. However, you can still include it. I have no idea how much current the +5v rail in the CD recorder can supply.
 
 * Arduino MOSI - White wire
 * Arduino SCK - Green wire
@@ -43,7 +43,7 @@ You will need:
 
 ![arduino_nano_layout](uploads/be08fb81bfd30de7febc4607b118a99f/arduino_nano_layout.png)
 
-Here you can see my project board. I used the ICSP header instead of D11 (MISO), D13 (SCK), 5V and GND, you can use either.
+Here you can see my project board. I used the ICSP header instead of D11 (MISO), D13 (SCK), 5V and GND. You can use either.
 ![project_board](uploads/792f5a0716322da6108e623ba7ce5593/project_board.jpg)
 
 9. Put it all back together! Make sure you secure the Arduino down so it can't flap about inside the CD recorder. Isolate the Arduino from any metal parts (eg if you're sticking it down to the chassis as I did)
