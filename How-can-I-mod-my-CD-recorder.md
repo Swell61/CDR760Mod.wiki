@@ -17,16 +17,16 @@ You will need:
 
 **Note:** If you are using an old cable as I did, make sure you don't leave any shielding poking out of the end of the cable (I snipped it off and covered the end in electrical tape).  
 
-**Also note:** Be *very* careful when soldering to these pads. Because I had to desolder the leads I used for testing and then solder my final wires on, I applied more heat to the pads than you should. If you apply too much heat (like I did on two of them), you will lift the pads. This is bad, not something you want to do as a beginner (and if you're not a beginner, I suspect you know how to avoid it :wink: ). Be as quick as you can when soldering the data and data clock wires to minimise heat build-up.
+**Also note:** Be *very* careful when soldering to these pads. Because I had to desolder the leads I used for testing and then solder my final wires on, I applied more heat to the pads than you should. If you apply too much heat, you will lift the pads. This is bad, not something you want to do as a beginner (and if you're not a beginner, I suspect you know how to avoid it :wink: ). Be as quick as you can when soldering the data and data clock wires to minimise heat build-up.
 
 **Also also note:** You should add strain relief to the cable to minimal weight is on the solder joints. I zip-tied my cable to a hole in the side of the transport housing.
 ![solder_points_zoom](uploads/d812906c41a4a4ae362fe1749ff94736/solder_points_zoom.jpg)
 
 3. Download the Arduino IDE from [their website](https://www.arduino.cc/en/main/software) and install.
 
-4. Download [CDR_760_hack_clean.ino](https://gitlab.bingbong.epac.to/Samwell61/cdr760hack/blob/master/CDR_760_hack_clean/CDR_760_hack_clean.ino). (Click the little cloud button at top right)
+4. Download [CDR_760_mod.ino](https://gitlab.bingbong.epac.to/Samwell61/cdr760mod/blob/master/CDR_760_mod/CDR_760_mod.ino). (Click the little cloud button at top right)
 
-5. Open it (it will tell you it needs to be in a folder called CDR_760_hack_clean which is fine)
+5. Open it (it will tell you it needs to be in a folder called CDR_760_mod_clean which is fine)
 
 6. Plug your Arduino in, go to Tools > Port and make sure you select the COM port that your Arduino is plugged into (if you're not sure, make note of the COM ports that appear, unplug the Arduino, open the menu again and your Arduino should be the one that disappeared. Plug the Arduino back in and select that port). Also, go to Tools > Board and makes sure that the board is set to the Arduino you are using (probably either Uno or Nano).
 
