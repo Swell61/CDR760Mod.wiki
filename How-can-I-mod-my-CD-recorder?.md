@@ -48,5 +48,5 @@ Here you can see my project board. I used the ICSP header instead of D11 (MISO),
 
 9. Put it all back together! Make sure you secure the Arduino down so it can't flap about inside the CD recorder. Isolate the Arduino from any metal parts (eg if you're sticking it down to the chassis as I did)
 
-Here it is installed in the CD recorder (note the highly professional combination of electrical and sellotape to secure the project board :slight\_smile:. I used cardboard and more electrical tape to isolate the bottom of the project board from the metal chassis). You might want to keep it further away from the power supply to prevent interfearance/noise, however, I have had no issue with my installation and I think it looks neat and tidy.
+Here it is installed in the CD recorder (note the highly professional combination of electrical and sellotape to secure the project board :slight\_smile:. I used cardboard and more electrical tape to isolate the bottom of the project board from the metal chassis). You might want to keep it further away from the power supply to prevent interference/noise, however, I have had no issue with my installation.
 ![_D8H2107-min](uploads/873c08297621368d34cb330c321fc485/_D8H2107-min.JPG) ![_D8H2111-min](uploads/a4e2b34e780db65f3e0c26df0968d06a/_D8H2111-min.JPG)
