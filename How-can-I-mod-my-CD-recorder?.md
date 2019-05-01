@@ -24,7 +24,7 @@ You will need:
 
 3. Download the Arduino IDE from [their website](https://www.arduino.cc/en/main/software) and install.
 
-4. Download [CDR_760_mod.ino](https://gitlab.bingbong.epac.to/Samwell61/cdr760mod/blob/master/CDR_760_mod/CDR_760_mod.ino). (Click the little cloud button at top right of the code page)
+4. Download [CDR_760_mod.ino](https://gitlab.bingbong.tech/Samwell61/cdr760mod/blob/master/CDR_760_mod/CDR_760_mod.ino). (Click the little cloud button at top right of the code page)
 
 5. Open it (it will tell you it needs to be in a folder called CDR_760_mod which is fine)
 
