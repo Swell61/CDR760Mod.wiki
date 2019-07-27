@@ -30,7 +30,7 @@ You will need:
 
 6. Plug your Arduino in, go to Tools > Port and make sure you select the COM port that your Arduino is plugged into. (If you're not sure, make note of the COM ports that appear, unplug the Arduino, open the menu again and your Arduino should be the one that disappeared. Plug the Arduino back in and select that port). Also, go to Tools > Board and makes sure that the board is set to the Arduino you are using (probably either Uno or Nano).
 
-7. Click Upload (the arrow pointing to the right next to the check mark at the top). The code will then be compiled and loaded onto your Arduino. (If you have a Nano and this fails, try going to Tools > Processor and changing it to ATmega328P (old bootloader) and trying again).
+7. Click Upload (the arrow pointing to the right next to the check mark at the top). The code will then be compiled and uploaded to your Arduino. (If you have a Nano and this fails, try going to Tools > Processor and changing it to ATmega328P (old bootloader) and trying again).
 
 8. The next steps vary on how you want to do it. I made a little project board up with some headers so I can remove the Arduino without de-soldering anything. You can just solder the components/wires directly to the Arduino.  
 **Note:** The resistor is there to limit the maximum current that the Arduino can draw to 50mA. The Arduino probably only uses a bit over half of that, so the resistor is not required. However, you can still include it. I have no idea how much current the +5v rail in the CD recorder can supply.
