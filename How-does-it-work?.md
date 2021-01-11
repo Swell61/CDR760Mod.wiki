@@ -23,7 +23,7 @@ The data is being transmitted serially and appears to be a one-way SPI bus (ie c
 
 At first, I tried using the Arduino's SPI interface to output the byte `0x40 (0b01000000)`. This almost worked, however, I ran into two issues. 
 
-1 - Some weird 'noise' on the output. The Arduino output should be completed silent, apart from the single byte of data when required. As you can see in this image, there is a random spike every time there is activity on the bus.
+1 - Some weird 'noise' on the output. The Arduino output should be completely silent, apart from the single byte of data when required. As you can see in this image, there is a random spike every time there is activity on the bus. This is likely caused by issue 2.
 
 ![Many random spikes](uploads/24446af1b67526a44dab2ac91973538b/many_random_spikes.PNG)
 
@@ -31,7 +31,7 @@ At first, I tried using the Arduino's SPI interface to output the byte `0x40 (0b
 
 ![Arduino not processing fast enough](uploads/fd0ebb6a57e694bff42c0f4a6ed74292/too_slow.PNG)
 
-I'm sure there are a number of things I could have done to remedy these issues, however, I decided to try the method I have stuck with. That is, using a digital pin to output a pulse at the exact moment the '1' is required in the second byte of the three-byte ATIP frame. 
+I'm sure there are a number of things I could have done to remedy these issues (I had ordered 20MHz and 24MHz crystals in order to overclock the Arduino), however, I decided to try the method I have stuck with. That is, using a digital pin to output a pulse at the exact moment the '1' is required in the second byte of the three-byte ATIP frame. 
 
 Once the Arduino receives the byte `0x0A` from the SPI, it starts a timer for the exact moment the digital pin needs to be turned on. Once the timer is up, the pin is turned on. Then a set amount of time later, the pin is turned off to stop it 'overwriting' more than the required bit.
 
